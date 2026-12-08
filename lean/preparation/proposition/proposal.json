@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The adjacency matrix has entries $1$ at pairs of consecutive vertices and $0$ elsewhere.",
+      "id": "path-adjacency",
+      "lean_fragment": "Matrix.of (fun i j => if (i : ℕ) + 1 = j ∨ (j : ℕ) + 1 = i then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_n$ be the path on $n\\ge 1$ vertices and let $\\lambda=(\\lambda_1,\\ldots,\\lambda_n)$ consist of the real eigenvalues of its adjacency matrix, counted with multiplicity.",
+      "id": "complete-homogeneous-value",
+      "lean_fragment": "MvPolynomial.eval (pathCHSAdj_isHermitian n).eigenvalues\n    (MvPolynomial.hsymm (Fin n) ℝ d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The degree is an even integer $d=2m\\ge 4$ and $n\\ge 1$. The norm uses the nonnegative real $d$-th root.",
+      "id": "degree-and-real-root",
+      "lean_fragment": "∀ n m : ℕ, 1 ≤ n → 2 ≤ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$B_{n,m}=\\sum_{k=0}^{\\lfloor m/(n+1)\\rfloor}\\left[\\binom{L}{r_k}-2\\binom{L}{r_k-1}+\\binom{L}{r_k-2}\\right],\\qquad L=2m+n-1,\\quad r_k=m-k(n+1).$$",
+      "id": "finite-binomial-formula",
+      "lean_fragment": "let upper := 2 * m + n - 1\n  ∑ k ∈ Finset.range (m / (n + 1) + 1),\n    let lower : ℤ := (m : ℤ) - k * (n + 1)\n    pathCHSBinom upper lower - 2 * pathCHSBinom upper (lower - 1) +\n      pathCHSBinom upper (lower - 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$h_{2m}(\\lambda)=B_{n,m},\\qquad \\|P_n\\|_{2m}=B_{n,m}^{1/(2m)}.$$",
+      "id": "requested-value",
+      "lean_fragment": "pathCHSValue n (2 * m) = (pathCHSClosedForm n m : ℝ) ∧\n      pathCHSNorm n (2 * m) = (pathCHSClosedForm n m : ℝ) ^ ((1 : ℝ) / (2 * m : ℕ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f87c77a953d15a889797c5b867641ed5c1c9b7cc",
+  "reading": {
+    "en": {
+      "contribution": "For each order n ≥ 1 and even degree 2m ≥ 4, the proposition evaluates the complete homogeneous symmetric polynomial on the real path spectrum by a finite binomial sum and evaluates the norm by its nonnegative real root.",
+      "credit": "Ángel Chávez, Sarah Fullerton, Sam LaFortune, Keyron Linarez, Nethmin Liyanage, Justin Son, and Tyler Ting posed Problem 1 in Extremal polynomial norms of graphs. The question appears on p. 14 of the first arXiv version, dated 8 November 2023, and in §5 of arXiv:2311.04689v3, dated 29 June 2026. The author spelling follows the v3 paper byline. The v1 byline and arXiv metadata print Matilda LaFortune. Bouthat, Chávez and Sheng give later candidate identities. The cited TrureTuring theorem proves the finite evaluation.",
+      "motivation": "Theorem 1.11 gives paths as the lower endpoint for the CHS norm among connected graphs and among trees. Problem 1 asks for that endpoint explicitly in every even degree at least four.",
+      "statement": "Let $P_n$ be the path on $n\\ge 1$ vertices and let $\\lambda=(\\lambda_1,\\ldots,\\lambda_n)$ consist of the real eigenvalues of its adjacency matrix, counted with multiplicity. For even $d\\ge 2$, the complete homogeneous symmetric (CHS) norm in §1.1 is defined by\n\n$$h_d(x_1,\\ldots,x_n)=\\sum_{\\substack{\\alpha_1,\\ldots,\\alpha_n\\ge 0\\\\ \\alpha_1+\\cdots+\\alpha_n=d}} x_1^{\\alpha_1}\\cdots x_n^{\\alpha_n},\\qquad \\|P_n\\|_d=h_d(\\lambda)^{1/d}.$$\n\nProblem 1 asks for $\\|P_n\\|_d$ for every even $d\\ge 4$. To give an explicit value, write $d=2m$ and set\n\n$$B_{n,m}=\\sum_{k=0}^{\\lfloor m/(n+1)\\rfloor}\\left[\\binom{L}{r_k}-2\\binom{L}{r_k-1}+\\binom{L}{r_k-2}\\right],\\qquad L=2m+n-1,\\quad r_k=m-k(n+1).$$\n\nUse $\\binom{L}{r}=0$ for integer $r<0$ or $r>L$. Show that for every $n\\ge 1$ and $m\\ge 2$,\n\n$$h_{2m}(\\lambda)=B_{n,m},\\qquad \\|P_n\\|_{2m}=B_{n,m}^{1/(2m)}.$$",
+      "title": "Complete homogeneous symmetric norms of paths (Chávez et al., Problem 1)"
+    },
+    "zh": {
+      "contribution": "对每个顶点数 n ≥ 1 和偶数次数 2m ≥ 4，命题以有限二项式和求出路径图实谱上的完全齐次对称多项式值，并用其非负实根给出范数。",
+      "credit": "Ángel Chávez、Sarah Fullerton、Sam LaFortune、Keyron Linarez、Nethmin Liyanage、Justin Son 和 Tyler Ting 提出问题 1，见 2023 年 11 月 8 日首版第 14 页及 2026 年 6 月 29 日第三版第 5 节。署名依第三版正文，首版正文和 arXiv 元数据写作 Matilda LaFortune。Bouthat、Chávez 与 Sheng 随后提出相关公式。所引 TrureTuring 定理形式化证明本题的有限和。",
+      "motivation": "定理 1.11 表明路径图在连通图和树中均达到 CHS 范数的下界。问题 1 要求求出该下界在每个不小于四的偶数次数下的值。",
+      "statement": "设 $P_n$ 为有 $n\\ge 1$ 个顶点的路径图，$\\lambda=(\\lambda_1,\\ldots,\\lambda_n)$ 为其邻接矩阵的实特征值，按重数计入。当 $d\\ge 2$ 为偶数时，第 1.1 节定义的完全齐次对称（CHS）范数为\n\n$$h_d(x_1,\\ldots,x_n)=\\sum_{\\substack{\\alpha_1,\\ldots,\\alpha_n\\ge 0\\\\ \\alpha_1+\\cdots+\\alpha_n=d}} x_1^{\\alpha_1}\\cdots x_n^{\\alpha_n},\\qquad \\|P_n\\|_d=h_d(\\lambda)^{1/d}.$$\n\n问题 1 要求对每个偶数 $d\\ge 4$ 求 $\\|P_n\\|_d$。为给出显式值，写 $d=2m$ 并定义\n\n$$B_{n,m}=\\sum_{k=0}^{\\lfloor m/(n+1)\\rfloor}\\left[\\binom{L}{r_k}-2\\binom{L}{r_k-1}+\\binom{L}{r_k-2}\\right],\\qquad L=2m+n-1,\\quad r_k=m-k(n+1).$$\n\n当整数 $r<0$ 或 $r>L$ 时，约定 $\\binom{L}{r}=0$。证明对任意 $n\\ge 1$ 和 $m\\ge 2$，\n\n$$h_{2m}(\\lambda)=B_{n,m},\\qquad \\|P_n\\|_{2m}=B_{n,m}^{1/(2m)}.$$",
+      "title": "路径图的完全齐次对称范数（Chávez 等，问题 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-103834-CF8F-ChavezPathCHSNormClosedForm",
+  "review_scope": {
+    "boundary_cases": "The degree-four endpoint and P_1 are included. The last reflection term is included when m is divisible by n+1, including P_2 at degree six.",
+    "correspondence": {
+      "conclusion": "The exact CHS value is the given finite integer binomial sum cast to ℝ. The path norm is its nonnegative real 2m-th root.",
+      "correspondence": "The two equalities compute the requested value for every path and degree in Problem 1. The statement and formulas agree in the frozen manuscript, the bilingual publication request and the formal target.",
+      "definitions": "The path adjacency on Fin n uses exactly the edges of §2.1. The real eigenvalues with multiplicity and Mathlib hsymm implement the polynomial of §1.1. The reciprocal-degree power implements the norm of the adjacency matrix.",
+      "hypotheses": "All path orders n ≥ 1 and even degrees d = 2m ≥ 4. The sum uses ordinary binomial coefficients extended by zero for integer lower indices outside the allowable range.",
+      "reviewer": "site-review-MuwdRL40wioyHxMIVP2lcoz50t56kKJ-sw_5KII6608",
+      "scope": "Problem 1 covers the path family. §8 Problem 2 concerns sharp comparisons with other norms. §8 Problem 3 concerns extremizers in other graph families.",
+      "source_statement": "arXiv:2311.04689v3, §5, Problem 1, p. 14, asks to compute the CHS norm of P_n for d ≥ 4, with the even-degree convention of §1.1, Theorem 1.4."
+    },
+    "dependencies": "The frozen target elaborates with the pinned Mathlib environment. The proof imports the pinned TrureTuring module and directly applies result, which computes the reciprocal path-continuant coefficients via a Catalan substitution.",
+    "domains": "Positive natural path order and even degree at least four. Real matrices, real spectral evaluation, integer binomial indices and integer summands.",
+    "nonvacuity": "P_1 in degree four gives zero and P_2 in degree four gives one. The universal statement therefore covers both zero and positive norm values.",
+    "preparer": "site-publication-f87c77a953d15a889797c5b867641ed5c1c9b7cc",
+    "reviewer": "site-review-MuwdRL40wioyHxMIVP2lcoz50t56kKJ-sw_5KII6608",
+    "source_sha256": "effd9d5d3a037ef091452408a7702eb6fc15f89b13d4ced75c76659ef757b166",
+    "target_digest": "9184d0922f07a1f6de55e6ddb9e2645bb78458c4e55654c6647fe988f7d66662"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ángel Chávez",
+      "Sarah Fullerton",
+      "Sam LaFortune",
+      "Keyron Linarez",
+      "Nethmin Liyanage",
+      "Justin Son",
+      "Tyler Ting"
+    ],
+    "locator": "arXiv:2311.04689v3, §5, Problem 1 (p. 14), with §1.1, equation (1.1) and Theorem 1.4 (p. 2), the graph norm definition (p. 3), and §2.1, Path graphs (p. 5).",
+    "path": "README.md",
+    "prior_credit": "Chávez et al. posed Problem 1 and gave the degree-two path norm via Proposition 5.14(a). Proposition 5.14(b)–(c) gives graph trace formulas in degrees four and six. Bouthat, Chávez, and Sheng give two candidate expressions without proof in arXiv:2606.17356v1, Remark 4.3. TrureTuring’s PathCHSNormClosedForm.result at the cited commit proves the finite binomial formula and its real root in the full range of Problem 1.",
+    "revision": "f87c77a953d15a889797c5b867641ed5c1c9b7cc",
+    "sha256": "effd9d5d3a037ef091452408a7702eb6fc15f89b13d4ced75c76659ef757b166"
+  },
+  "source_digest": "effd9d5d3a037ef091452408a7702eb6fc15f89b13d4ced75c76659ef757b166",
+  "sources": {
+    "README.md": {
+      "sha256": "effd9d5d3a037ef091452408a7702eb6fc15f89b13d4ced75c76659ef757b166"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Combinatorics.SimpleGraph.Hasse\nimport Mathlib.Combinatorics.SimpleGraph.LapMatrix\nimport Mathlib.RingTheory.MvPolynomial.Symmetric.Defs\n\nopen scoped BigOperators\n\n/-- The adjacency matrix of the path with n vertices, indexed from zero. -/\ndef pathCHSAdj (n : ℕ) : Matrix (Fin n) (Fin n) ℝ :=\n  Matrix.of (fun i j => if (i : ℕ) + 1 = j ∨ (j : ℕ) + 1 = i then 1 else 0)\n\ntheorem pathCHSAdj_isHermitian (n : ℕ) : (pathCHSAdj n).IsHermitian := by\n  classical\n  simpa only [pathCHSAdj, SimpleGraph.adjMatrix, SimpleGraph.pathGraph_adj] using\n    (SimpleGraph.pathGraph n).isHermitian_adjMatrix ℝ\n\n/-- The complete homogeneous symmetric polynomial evaluated at the path spectrum. -/\nnoncomputable def pathCHSValue (n d : ℕ) : ℝ :=\n  MvPolynomial.eval (pathCHSAdj_isHermitian n).eigenvalues\n    (MvPolynomial.hsymm (Fin n) ℝ d)\n\n/-- The graph CHS norm of Theorem 1.4 in the even positive degrees. -/\nnoncomputable def pathCHSNorm (n d : ℕ) : ℝ :=\n  pathCHSValue n d ^ ((1 : ℝ) / d)\n\n/-- The binomial coefficient extended by zero for negative lower indices. -/\ndef pathCHSBinom (upper : ℕ) (lower : ℤ) : ℤ :=\n  if lower < 0 then 0 else Nat.choose upper lower.toNat\n\n/-- The finite binomial expression for the degree 2m symmetric value. -/\ndef pathCHSClosedForm (n m : ℕ) : ℤ :=\n  let upper := 2 * m + n - 1\n  ∑ k ∈ Finset.range (m / (n + 1) + 1),\n    let lower : ℤ := (m : ℤ) - k * (n + 1)\n    pathCHSBinom upper lower - 2 * pathCHSBinom upper (lower - 1) +\n      pathCHSBinom upper (lower - 2)\n\n/-- Problem 1 of Chávez et al. in every even degree d = 2m at least four. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n m : ℕ, 1 ≤ n → 2 ≤ m →\n    pathCHSValue n (2 * m) = (pathCHSClosedForm n m : ℝ) ∧\n      pathCHSNorm n (2 * m) = (pathCHSClosedForm n m : ℝ) ^ ((1 : ℝ) / (2 * m : ℕ))\n",
+    "state": "preparing",
+    "target_digest": "9184d0922f07a1f6de55e6ddb9e2645bb78458c4e55654c6647fe988f7d66662"
+  },
+  "target_id": "proposition"
+}

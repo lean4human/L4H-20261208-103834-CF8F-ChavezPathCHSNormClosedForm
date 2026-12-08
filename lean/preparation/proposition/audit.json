@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the adjacency matrix is the 1×1 zero matrix.",
+      "clause": "path-adjacency",
+      "conclusion": "The matrix is exactly the simple path adjacency matrix, with zero diagonal.",
+      "definitions": "The two consecutive-index conditions encode the undirected path edges after shifting from manuscript labels 1,…,n to Lean indices 0,…,n−1.",
+      "dependencies": "Mathlib SimpleGraph.pathGraph_adj, adjMatrix and isHermitian_adjMatrix.",
+      "hypotheses": "The target requires n ≥ 1. The Hermitian lemma identifies the matrix with the real adjacency matrix of Mathlib's pathGraph.",
+      "nonvacuity": "For n = 2 the off-diagonal entries are 1 and the eigenvalues are 1 and −1.",
+      "quantifiers": "Every vertex pair in Fin n is covered.",
+      "scope_and_credit": "Chávez et al., arXiv:2311.04689v3, §2.1, p. 5, Path graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For P_1 the single eigenvalue is zero, giving h_d = 0 for d > 0.",
+      "clause": "complete-homogeneous-value",
+      "conclusion": "The evaluated polynomial is the source h_d of the adjacency spectrum. Symmetry makes the indexing order immaterial.",
+      "definitions": "Mathlib hsymm sums products over multisets of d indices. Their multiplicity vectors are exactly the nonnegative exponent vectors with sum d.",
+      "dependencies": "Mathlib MvPolynomial.hsymm, MvPolynomial.eval and Matrix.IsHermitian.eigenvalues.",
+      "hypotheses": "The real adjacency matrix is Hermitian. A Hermitian eigenbasis supplies the eigenvalue list.",
+      "nonvacuity": "The polynomial on the P_2 spectrum has generating series 1/(1−t²), giving h_{2m}=1.",
+      "quantifiers": "The definition evaluates at all n eigenvalues with multiplicity, in each degree d.",
+      "scope_and_credit": "Chávez et al., §1.1, p. 2, equation (1.1) and Theorem 1.4, and p. 3, definition of the graph CHS norm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = 2 is degree four. Positive exponent gives the zero norm of P_1.",
+      "clause": "degree-and-real-root",
+      "conclusion": "Theorem 1.4 supplies nonnegativity of the even-degree CHS value, so the real power is the nonnegative real d-th root in the claimed range.",
+      "definitions": "d = 2m ranges over the even degrees at least four. pathCHSNorm applies the real power with exponent 1/d.",
+      "dependencies": "Real.rpow and the frozen spectral definition. The source uses Proposition 5.14(a) for the degree-two value.",
+      "hypotheses": "Theorem 1.4 requires even d ≥ 2. The source question starts at four and n counts vertices.",
+      "nonvacuity": "Both P_1 and P_2 with m = 2 meet the hypotheses.",
+      "quantifiers": "For every natural n and m satisfying the displayed inequalities.",
+      "scope_and_credit": "Chávez et al., §1.1, Theorem 1.4 and Remark 1.5, and §5, Problem 1, p. 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n+1 divides m, the final term has lower index zero and contributes 1. At n = 2 and m = 3 the k=0 term is 0 and the k=1 term is 1.",
+      "clause": "finite-binomial-formula",
+      "conclusion": "This is the full binomial second-difference expression in the frozen manuscript.",
+      "definitions": "The upper index is 2m+n−1. Subtraction in the lower indices and combination of terms use integers. The explicit negative-index branch and Nat.choose give the two zero extensions.",
+      "dependencies": "Finset.range, integer arithmetic, Nat.choose and its vanishing for a lower index above the upper index.",
+      "hypotheses": "n ≥ 1 and m ≥ 2 make n+1 positive and ensure natural subtraction for the upper index agrees with integer subtraction.",
+      "nonvacuity": "At n = 2 and m = 2 the closed form is 1. At n = 1 and m = 2 the terms are −1 and 1, so the closed form is 0.",
+      "quantifiers": "The finite sum covers all k from 0 through floor(m/(n+1)), inclusive.",
+      "scope_and_credit": "The explicit expression instantiates the computation requested in §5, Problem 1. TrureTuring supplies the finite formula at the cited fixed revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and nonzero path norms occur already at P_1 and P_2. Degrees four and six are included.",
+      "clause": "requested-value",
+      "conclusion": "Both the polynomial value and the requested norm are evaluated explicitly. The former also follows from the norm value by taking the positive integer 2m-th power in the nonnegative real domain.",
+      "definitions": "The integer B_{n,m} is cast to ℝ. The norm equality applies the reciprocal-degree real power to the value equality.",
+      "dependencies": "The frozen target is definitionally identical to PathCHSNormClosedForm.claim at the cited commit. PathCHSNormClosedForm.result proves both equalities.",
+      "hypotheses": "There are no restrictions on the path size or degree beyond the original positive order and even degree at least four.",
+      "nonvacuity": "For P_2 in degree six the norm and its sixth power both equal 1.",
+      "quantifiers": "Both equalities hold for every permitted pair n,m.",
+      "scope_and_credit": "The seven paper authors posed Problem 1. TrureTuring provides the formal solution. Bouthat, Chávez and Sheng proposed the trigonometric and bilateral identities in Remark 4.3 of arXiv:2606.17356v1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "213f5e43cfb7b6222946c4493d470714a96f94694c8435aa6cc7c35a89877a02",
+  "repository": "lean4human/L4H-20261208-103834-CF8F-ChavezPathCHSNormClosedForm",
+  "reviewer_operation": "site-review-MuwdRL40wioyHxMIVP2lcoz50t56kKJ-sw_5KII6608",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v3 paper and the 2023 first version give the same Problem 1. The path, CHS polynomial and norm are specified in §§1.1 and 2.1. Proposition 5.14 records degree two and gives trace identities in degrees four and six. The target handles each n ≥ 1 and each even d ≥ 4 without extra assumptions and gives an explicit finite computation. The later Bouthat–Chávez–Sheng Remark 4.3 gives the trigonometric and bilateral candidates. Its printed truncation and final simplification miss P_2 at d=6, where the value is 1. The cited fixed TrureTuring proof supplies the full finite formula and its root. The other numbered questions in §8 have distinct domains or conclusions.",
+  "source_digest": "effd9d5d3a037ef091452408a7702eb6fc15f89b13d4ced75c76659ef757b166",
+  "target_id": "proposition"
+}
