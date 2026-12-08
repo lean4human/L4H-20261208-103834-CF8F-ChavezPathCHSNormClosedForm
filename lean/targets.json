@@ -24,6 +24,30 @@
           "value": "该公式只用有限个二项式系数和一次实数开方，即可计算问题 1 所涉全部偶数次数下定理 1.11 的路径图极值。"
         }
       },
+      "review": {
+        "boundary_cases": "The degree-four endpoint and P_1 are included. The last reflection term is included when m is divisible by n+1, including P_2 at degree six.",
+        "correspondence": {
+          "conclusion": "The exact CHS value is the given finite integer binomial sum cast to ℝ. The path norm is its nonnegative real 2m-th root.",
+          "correspondence": "The two equalities compute the requested value for every path and degree in Problem 1. The statement and formulas agree in the frozen manuscript, the bilingual publication request and the formal target.",
+          "definitions": "The path adjacency on Fin n uses exactly the edges of §2.1. The real eigenvalues with multiplicity and Mathlib hsymm implement the polynomial of §1.1. The reciprocal-degree power implements the norm of the adjacency matrix.",
+          "hypotheses": "All path orders n ≥ 1 and even degrees d = 2m ≥ 4. The sum uses ordinary binomial coefficients extended by zero for integer lower indices outside the allowable range.",
+          "reviewer": "site-review-MuwdRL40wioyHxMIVP2lcoz50t56kKJ-sw_5KII6608",
+          "scope": "Problem 1 covers the path family. §8 Problem 2 concerns sharp comparisons with other norms. §8 Problem 3 concerns extremizers in other graph families.",
+          "source_statement": "arXiv:2311.04689v3, §5, Problem 1, p. 14, asks to compute the CHS norm of P_n for d ≥ 4, with the even-degree convention of §1.1, Theorem 1.4."
+        },
+        "dependencies": "The frozen target elaborates with the pinned Mathlib environment. The proof imports the pinned TrureTuring module and directly applies result, which computes the reciprocal path-continuant coefficients via a Catalan substitution.",
+        "domains": "Positive natural path order and even degree at least four. Real matrices, real spectral evaluation, integer binomial indices and integer summands.",
+        "evidence": {
+          "audit_sha256": "44b067ad2fd4e2509e39bbd70b3f291ea3e04d53911a9b423859c60f1e55b8db",
+          "owner_pull_request": 1,
+          "proposal_sha256": "213f5e43cfb7b6222946c4493d470714a96f94694c8435aa6cc7c35a89877a02"
+        },
+        "nonvacuity": "P_1 in degree four gives zero and P_2 in degree four gives one. The universal statement therefore covers both zero and positive norm values.",
+        "preparer": "site-publication-f87c77a953d15a889797c5b867641ed5c1c9b7cc",
+        "reviewer": "site-review-MuwdRL40wioyHxMIVP2lcoz50t56kKJ-sw_5KII6608",
+        "source_sha256": "effd9d5d3a037ef091452408a7702eb6fc15f89b13d4ced75c76659ef757b166",
+        "target_digest": "9184d0922f07a1f6de55e6ddb9e2645bb78458c4e55654c6647fe988f7d66662"
+      },
       "source": {
         "authors": [
           "Ángel Chávez",
@@ -40,7 +64,7 @@
         "revision": "f87c77a953d15a889797c5b867641ed5c1c9b7cc",
         "sha256": "effd9d5d3a037ef091452408a7702eb6fc15f89b13d4ced75c76659ef757b166"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9184d0922f07a1f6de55e6ddb9e2645bb78458c4e55654c6647fe988f7d66662"
     }
   }
