@@ -9,5 +9,39 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-103834-CF8F-ChavezPathCHSNormClosedForm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P_n$ be the path on $n\\ge 1$ vertices and let $\\lambda=(\\lambda_1,\\ldots,\\lambda_n)$ consist of the real eigenvalues of its adjacency matrix, counted with multiplicity. For even $d\\ge 2$, the complete homogeneous symmetric (CHS) norm in §1.1 is defined by\n\n$$h_d(x_1,\\ldots,x_n)=\\sum_{\\substack{\\alpha_1,\\ldots,\\alpha_n\\ge 0\\\\ \\alpha_1+\\cdots+\\alpha_n=d}} x_1^{\\alpha_1}\\cdots x_n^{\\alpha_n},\\qquad \\|P_n\\|_d=h_d(\\lambda)^{1/d}.$$\n\nProblem 1 asks for $\\|P_n\\|_d$ for every even $d\\ge 4$. To give an explicit value, write $d=2m$ and set\n\n$$B_{n,m}=\\sum_{k=0}^{\\lfloor m/(n+1)\\rfloor}\\left[\\binom{L}{r_k}-2\\binom{L}{r_k-1}+\\binom{L}{r_k-2}\\right],\\qquad L=2m+n-1,\\quad r_k=m-k(n+1).$$\n\nUse $\\binom{L}{r}=0$ for integer $r<0$ or $r>L$. Show that for every $n\\ge 1$ and $m\\ge 2$,\n\n$$h_{2m}(\\lambda)=B_{n,m},\\qquad \\|P_n\\|_{2m}=B_{n,m}^{1/(2m)}.$$",
+          "title": "Complete homogeneous symmetric norms of paths (Chávez et al., Problem 1)",
+          "value": "The formula evaluates the extremal path value in Theorem 1.11 for every even degree in Problem 1 using only finitely many binomial coefficients and a real root."
+        },
+        "zh": {
+          "statement": "设 $P_n$ 为有 $n\\ge 1$ 个顶点的路径图，$\\lambda=(\\lambda_1,\\ldots,\\lambda_n)$ 为其邻接矩阵的实特征值，按重数计入。当 $d\\ge 2$ 为偶数时，第 1.1 节定义的完全齐次对称（CHS）范数为\n\n$$h_d(x_1,\\ldots,x_n)=\\sum_{\\substack{\\alpha_1,\\ldots,\\alpha_n\\ge 0\\\\ \\alpha_1+\\cdots+\\alpha_n=d}} x_1^{\\alpha_1}\\cdots x_n^{\\alpha_n},\\qquad \\|P_n\\|_d=h_d(\\lambda)^{1/d}.$$\n\n问题 1 要求对每个偶数 $d\\ge 4$ 求 $\\|P_n\\|_d$。为给出显式值，写 $d=2m$ 并定义\n\n$$B_{n,m}=\\sum_{k=0}^{\\lfloor m/(n+1)\\rfloor}\\left[\\binom{L}{r_k}-2\\binom{L}{r_k-1}+\\binom{L}{r_k-2}\\right],\\qquad L=2m+n-1,\\quad r_k=m-k(n+1).$$\n\n当整数 $r<0$ 或 $r>L$ 时，约定 $\\binom{L}{r}=0$。证明对任意 $n\\ge 1$ 和 $m\\ge 2$，\n\n$$h_{2m}(\\lambda)=B_{n,m},\\qquad \\|P_n\\|_{2m}=B_{n,m}^{1/(2m)}.$$",
+          "title": "路径图的完全齐次对称范数（Chávez 等，问题 1）",
+          "value": "该公式只用有限个二项式系数和一次实数开方，即可计算问题 1 所涉全部偶数次数下定理 1.11 的路径图极值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ángel Chávez",
+          "Sarah Fullerton",
+          "Sam LaFortune",
+          "Keyron Linarez",
+          "Nethmin Liyanage",
+          "Justin Son",
+          "Tyler Ting"
+        ],
+        "locator": "arXiv:2311.04689v3, §5, Problem 1 (p. 14), with §1.1, equation (1.1) and Theorem 1.4 (p. 2), the graph norm definition (p. 3), and §2.1, Path graphs (p. 5).",
+        "path": "README.md",
+        "prior_credit": "Chávez et al. posed Problem 1 and gave the degree-two path norm via Proposition 5.14(a). Proposition 5.14(b)–(c) gives graph trace formulas in degrees four and six. Bouthat, Chávez, and Sheng give two candidate expressions without proof in arXiv:2606.17356v1, Remark 4.3. TrureTuring’s PathCHSNormClosedForm.result at the cited commit proves the finite binomial formula and its real root in the full range of Problem 1.",
+        "revision": "f87c77a953d15a889797c5b867641ed5c1c9b7cc",
+        "sha256": "effd9d5d3a037ef091452408a7702eb6fc15f89b13d4ced75c76659ef757b166"
+      },
+      "state": "preparing",
+      "target_digest": "9184d0922f07a1f6de55e6ddb9e2645bb78458c4e55654c6647fe988f7d66662"
+    }
+  }
 }
